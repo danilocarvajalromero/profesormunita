@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renzo Munita Marambio · Doctor en Derecho Privado</title>
-<meta name="claude:search" content="Sitio personal de un académico de derecho privado, de una sola página con menú fijo: portada, biografía, publicaciones filtrables por tipo, actividades académicas por año, noticias, currículum en línea de tiempo. Estilo sobrio y académico, fondo marfil, títulos en serif y acento azul tinta. Parecido a una página de autor o de profesor universitario.">
+<meta name="claude:search" content="Sitio personal de un académico de derecho privado, de una sola página con menú fijo: portada, biografía, publicaciones filtrables por tipo, actividades académicas por año, currículum en línea de tiempo. Estilo sobrio y académico, fondo marfil, títulos en serif y acento azul tinta. Parecido a una página de autor o de profesor universitario.">
 <meta name="description" content="Sitio de Renzo Munita Marambio, Doctor en Derecho Privado por la Université Grenoble Alpes y profesor investigador de la Universidad del Desarrollo. Publicaciones, actividades académicas y currículum sobre responsabilidad civil, contratos y derecho comparado.">
 <meta name="author" content="Renzo Munita Marambio">
 <link rel="canonical" href="https://profesormunita.cl/">
@@ -87,7 +87,7 @@ nav a.on{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc);border-radius:0}
 .btn.g{background:transparent;color:var(--acc)}
 .btn.g:hover{background:var(--acc-soft)}
 .portrait{position:relative;margin:0}
-.portrait img,.portrait .noimg{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:var(--alt)}
+.portrait img,.portrait .noimg{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:var(--alt)}
 .portrait::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--acc);border-radius:4px;z-index:-1}
 .noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--soft);font-size:14px;text-align:center;border:1px dashed #cfc6b2}
 .noimg b{font:600 64px/1 var(--serif);color:#b9b09b}
@@ -99,7 +99,8 @@ nav a.on{color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc);border-radius:0}
 .facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .facts li{padding:16px 0;border-bottom:1px solid var(--line)}
 .facts small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
-.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px;grid-column:1/-1}
+.lines-t{grid-column:1/-1;margin:0 0 -2px;font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;font-weight:600}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:56px;grid-column:1/-1}
 .line{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px}
 .line h3{font-size:20px;margin-bottom:6px}
 .line p{color:var(--soft);font-size:15.5px;margin:0}
@@ -194,7 +195,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#publicaciones">Publicaciones</a></li>
         <li><a href="#actividades">Actividades</a></li>
-        <li><a href="#noticias">Noticias</a></li>
         <li><a href="#curriculum">Currículum</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
@@ -239,6 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li><small>Idiomas</small>Español, francés (nivel alto) e inglés (nivel medio)</li>
     </ul>
     <div class="lines">
+      <h3 class="lines-t">Líneas de investigación</h3>
       <div class="line"><h3>Responsabilidad civil y causalidad</h3><p>Funciones de la causalidad, causalidad incierta, omisiones, pérdida de una chance y pluralidad de culpas.</p></div>
       <div class="line"><h3>Riesgo, ciencia y tecnología</h3><p>Daños derivados de la innovación científica, productos sanitarios defectuosos e inteligencia artificial.</p></div>
       <div class="line"><h3>Responsabilidad sanitaria y daño corporal</h3><p>Responsabilidad médica, derechos de los pacientes y valoración del daño corporal.</p></div>
@@ -251,8 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <span class="kicker">Publicaciones</span>
     <h2>Libros, artículos y capítulos</h2>
-    <p class="lead">Una selección de su obra, de la más reciente a la más antigua. Los títulos con enlace llevan al texto o a la ficha oficial.</p>
-    <span class="prev-note">Vista previa: datos corroborados con su CV de noviembre de 2026 y su ORCID. Lo marcado en amarillo falta confirmar.</span>
+    <p class="lead">Una selección de su obra, de la más reciente a la más antigua. Cuando hay enlace, puede descargar el texto o comprar la obra.</p>
     <div class="featured" id="featured"></div>
     <div class="filters" role="group" aria-label="Filtrar publicaciones" id="filters">
       <button type="button" data-f="all" aria-pressed="true">Todas</button>
@@ -271,20 +271,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span class="kicker">Actividades y eventos</span>
     <h2>Charlas, congresos y docencia</h2>
     <p class="lead">Ponencias, seminarios, estancias y clases, de lo más reciente a lo más antiguo.</p>
-    <span class="prev-note">Vista previa: fechas tomadas de su CV y de LinkedIn; fotos de sus publicaciones en LinkedIn.</span>
     <div id="acts"></div>
     <details class="older" id="older"><summary>Actividades anteriores (2017 a 2024)</summary><div class="inner" id="acts-old"></div></details>
   </div>
 </section>
 
-<section id="noticias">
-  <div class="wrap">
-    <span class="kicker">Noticias</span>
-    <h2>En prensa y medios institucionales</h2>
-    <p class="lead">Notas sobre su trabajo publicadas por la Universidad del Desarrollo, el Poder Judicial y otros medios.</p>
-    <div class="news" id="news"></div>
-  </div>
-</section>
 
 <section class="alt" id="curriculum">
   <div class="wrap">
@@ -353,7 +344,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <div>
       <span class="kicker">Contacto</span>
-      <h2>Escríbale</h2>
       <p class="lead">Para invitaciones a seminarios y congresos, consultas académicas o colaboración en investigación.</p>
       <ul class="clinks">
         <li><a href="mailto:renzomunita@udd.cl">Correo <span>renzomunita@udd.cl</span></a></li>
@@ -389,64 +379,63 @@ const PREVIEW = false;
 const PUBS = [
  {y:2026,t:'articulo',top:1,ti:'De la eficacia de la reserva del artículo 173 del Código de Procedimiento Civil en sede aquiliana',m:'Con Luis López Fuentes. Revista Chilena de Derecho y Ciencia Política, vol. 17, n.º 1, pp. 1-21.',u:'https://doi.org/10.7770/rchdcp-v17n1-art1809'},
  {y:2026,t:'articulo',top:1,ti:'De la culpa a la responsabilidad estricta: el riesgo como elemento unificador en la responsabilidad civil',m:'Con Cristián Aedo Barrena. Actualidad Jurídica Iberoamericana, n.º 24, pp. 662-701.',u:'https://doi.org/10.7203/AJI.24.33130'},
- {y:2026,t:'capitulo',ti:'[PENDIENTE: título] Capítulo sobre la incidencia del tiempo en el monto de la indemnización',m:'Con Luis López Fuentes. En Estudios sobre Responsabilidad Civil II, Tirant lo Blanch (ponencias de la asamblea del Instituto Chileno de Responsabilidad Civil, Universidad de Valparaíso).'},
  {y:2025,t:'articulo',ti:'Algunas consideraciones relativas al contrato de compraventa (arts. 1793-1896 del Código Civil chileno) a la luz de una sentencia reciente',m:'Con Luis López Fuentes. Acta Jurídica Peruana, vol. 8, n.º 2, pp. 84-99.'},
- {y:2025,t:'capitulo',ti:'La hipervulnerabilidad frente al estándar de culpa en el juicio de responsabilidad civil en sede de consumo',m:'Con Cristián Aedo Barrena. En Estudios de Derecho del Consumidor (actas de las XIII Jornadas Nacionales de Derecho del Consumo), Tirant lo Blanch.'},
- {y:2025,t:'capitulo',ti:'Sobre el otorgamiento de fianzas en contextos de personas relacionadas',m:'En Estudios de Derecho Civil XVIII (XX Jornadas Nacionales de Derecho Civil, Concepción, 2024), Tirant lo Blanch.'},
+ {y:2025,t:'capitulo',ti:'La hipervulnerabilidad frente al estándar de culpa en el juicio de responsabilidad civil en sede de consumo',m:'Con Cristián Aedo Barrena. En Estudios de Derecho del Consumidor (actas de las XIII Jornadas Nacionales de Derecho del Consumo), Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/estudios-de-derecho-de-consumo-actas-de-las-xiii-jornadas-nacionales-de-derecho-de-consumo-universidad-de-talca-ruperto-pinochet-olave-9791370104917'},
+ {y:2025,t:'capitulo',ti:'Sobre el otorgamiento de fianzas en contextos de personas relacionadas',m:'En Estudios de Derecho Civil XVIII (XX Jornadas Nacionales de Derecho Civil, Concepción, 2024), Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/estudios-de-derecho-civil-xviii-xx-jornadas-nacionales-de-derecho-civil-concepcion-2024-manuel-barria-paredes-9791370212803'},
  {y:2025,t:'capitulo',ti:'Algunas consideraciones relativas a la responsabilidad del tasador inmobiliario',m:'En Estudios de Derecho Inmobiliario, Tirant lo Blanch.'},
  {y:2025,t:'capitulo',ti:'Sobre el recurso a la LPC en el ámbito de daños derivados de la calidad de prestaciones de salud',m:'En Estudios de Derecho del Consumidor (actas de las XII Jornadas Nacionales de Derecho del Consumo), Thomson Reuters.'},
  {y:2024,t:'libro',top:1,ti:'Tópicos relevantes de responsabilidad civil. Elementos y nociones fundamentales',m:'Director de la obra; edición de Luis López Fuentes. Rubicón Editores.',u:'https://derecho.udd.cl/noticias/2024/07/profesor-renzo-munita-publica-nuevo-libro-sobre-responsabilidad-civil/'},
- {y:2024,t:'libro',ti:'Derechos de las y los pacientes',m:'Con Carolina Riveros Ferrada, Angela Arenas Massa y Edison Calahorrano. Colección Cuadernos Jurídicos de la Academia Judicial, DER Ediciones.'},
+ {y:2024,t:'libro',ti:'Derechos de las y los pacientes',m:'Con Carolina Riveros Ferrada, Angela Arenas Massa y Edison Calahorrano. Colección Cuadernos Jurídicos de la Academia Judicial, DER Ediciones.',u:'https://academiajudicial.cl/wp-content/uploads/2024/02/MD68-Derechos-de-los-pacientes-2.pdf'},
  {y:2024,t:'articulo',top:1,ti:'El dies a quo de la prescripción extintiva en el contexto de daños derivados de productos sanitarios defectuosos. Una aproximación comparada',m:'Revista Chilena de Derecho Privado, Fundación Fernando Fueyo, Universidad Diego Portales.',u:'https://doi.org/10.32995/S0718-80722024729'},
- {y:2024,t:'articulo',ti:'Consideraciones relativas al nuevo Derecho belga de la responsabilidad civil extracontractual',m:'Con Luis López Fuentes. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 50, pp. 449-474.'},
- {y:2024,t:'articulo',ti:'¿Puede el Conservador de Bienes Raíces negarse a inscribir una compraventa por figurar en la historia registral un contrato de arrendamiento respecto del mismo inmueble?',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 49.'},
+ {y:2024,t:'articulo',ti:'Consideraciones relativas al nuevo Derecho belga de la responsabilidad civil extracontractual',m:'Con Luis López Fuentes. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 50, pp. 449-474.',u:'https://derecho.udd.cl/actualidad-juridica/files/2024/09/16-renzo-munita-marambio-y-luis-lopez-fuentes.pdf'},
+ {y:2024,t:'articulo',ti:'¿Puede el Conservador de Bienes Raíces negarse a inscribir una compraventa por figurar en la historia registral un contrato de arrendamiento respecto del mismo inmueble?',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 49.',u:'https://derecho.udd.cl/actualidad-juridica/files/2024/03/2-puede-el-conservador-de-bienes-raices-negarse-a-inscribir-una-compraventa-por-figurar-en-la-historia-registral-un-contrato-de-arrendamiento.pdf'},
  {y:2024,t:'capitulo',ti:'De la causalidad y de la prohibición de regreso como criterio obstaculizador del vínculo',m:'En R. Munita (dir.), Tópicos relevantes de responsabilidad civil. Elementos y nociones fundamentales, Rubicón Editores.'},
  {y:2024,t:'capitulo',ti:'Sobre el recurso a la denominada prohibición de regreso en un contexto de incerteza causal',m:'En el libro de actas de las XIX Jornadas Nacionales de Derecho Civil, Pontificia Universidad Católica de Chile.'},
- {y:2024,t:'capitulo',ti:'Sobre la función punitiva de la responsabilidad civil: reflexiones en torno a su pertinencia',m:'En Gian Franco Rosso Elorriaga (ed.), Estudios sobre Responsabilidad Civil. El principio de la reparación integral del daño, Tirant lo Blanch.'},
+ {y:2024,t:'capitulo',ti:'Sobre la función punitiva de la responsabilidad civil: reflexiones en torno a su pertinencia',m:'En Gian Franco Rosso Elorriaga (ed.), Estudios sobre Responsabilidad Civil. El principio de la reparación integral del daño, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/estudios-sobre-responsabilidad-civil-el-principio-de-la-reparacion-integral-del-dano-gian-franco-rosso-elorriaga-9788410569300'},
  {y:2024,t:'capitulo',ti:'Comentario al artículo 53 C, inciso primero, letra c)',m:'En La protección de los derechos de los consumidores. Comentarios a la Ley sobre Protección de los Derechos de los Consumidores, 2.ª ed. ampliada y actualizada, Thomson Reuters.'},
  {y:2024,t:'columna',ti:'El daño en la reforma belga a la responsabilidad extracontractual: ¿nos es relevante? (partes I y II)',m:'Con Luis López Fuentes. Idealex.press.'},
- {y:2023,t:'libro',top:1,ti:'Contratos. Parte especial',m:'Director de la obra; coordinación de Florencia Bancalari. Tirant lo Blanch.',u:'https://derecho.udd.cl/noticias/2023/04/renzo-munita-marambio-dirige-obra-colectiva-relativa-al-tratamiento-de-contratos-parte-especial/'},
+ {y:2023,t:'libro',top:1,ti:'Contratos. Parte especial',m:'Director de la obra; coordinación de Florencia Bancalari. Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/contratos-parte-especial-renzo-munita-marambio-9788411477758'},
  {y:2023,t:'articulo',ti:'La vinculación entre el concepto y la prueba del daño moral. Un análisis jurisprudencial',m:'Con Cristián Aedo Barrena. Revista de Derecho, Universidad Católica del Norte (Coquimbo).',u:'https://doi.org/10.22199/issn.0718-9753-4824'},
  {y:2023,t:'articulo',ti:'Algunos problemas que plantean las teorías de la equivalencia de las condiciones y de la causalidad adecuada',m:'Con Cristián Aedo Barrena. Latin American Legal Studies, vol. 11, n.º 1.',u:'https://doi.org/10.15691/0719-9112Vol11n1a8'},
- {y:2023,t:'capitulo',ti:'Contrato de compraventa',m:'Con Carlos Céspedes Muñoz. En R. Munita (dir.), Contratos. Parte especial, Tirant lo Blanch.'},
- {y:2023,t:'capitulo',ti:'Contrato de mandato',m:'Con Ramón Domínguez Águila. En R. Munita (dir.), Contratos. Parte especial, Tirant lo Blanch.'},
- {y:2023,t:'capitulo',ti:'Causalidad: requisito, aproximaciones y problemas',m:'En Carlos Céspedes Muñoz (dir.), Responsabilidad civil extracontractual: instrumentos de derecho comparado, proyectos de reforma y derecho chileno, Tirant lo Blanch.'},
- {y:2023,t:'capitulo',ti:'Una aproximación general sobre la causalidad: tópicos relevantes',m:'En Gian Franco Rosso (dir.), Derecho de Daños y Responsabilidad Civil. Revisión de temas actuales y futuros, t. I, Tirant lo Blanch.'},
+ {y:2023,t:'capitulo',ti:'Contrato de compraventa',m:'Con Carlos Céspedes Muñoz. En R. Munita (dir.), Contratos. Parte especial, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/contratos-parte-especial-renzo-munita-marambio-9788411477758'},
+ {y:2023,t:'capitulo',ti:'Contrato de mandato',m:'Con Ramón Domínguez Águila. En R. Munita (dir.), Contratos. Parte especial, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/contratos-parte-especial-renzo-munita-marambio-9788411477758'},
+ {y:2023,t:'capitulo',ti:'Causalidad: requisito, aproximaciones y problemas',m:'En Carlos Céspedes Muñoz (dir.), Responsabilidad civil extracontractual: instrumentos de derecho comparado, proyectos de reforma y derecho chileno, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/responsabilidad-civil-extracontractual-instrumentos-de-derecho-comparado-proyectos-de-reforma-y-derecho-chileno-carlos-cespedes-munoz-9788411477734'},
+ {y:2023,t:'capitulo',ti:'Una aproximación general sobre la causalidad: tópicos relevantes',m:'En Gian Franco Rosso (dir.), Derecho de Daños y Responsabilidad Civil. Revisión de temas actuales y futuros, t. I, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/derechos-de-danos-y-responsabilidad-civil-temas-actuales-y-futuros-hugo-cifuentes-lillo-9788411691802'},
  {y:2023,t:'capitulo',ti:'Omisión, culpa y causalidad en la responsabilidad civil',m:'En Estudios de Derecho Civil XVI (XVIII Jornadas Nacionales de Derecho Civil), Thomson Reuters.'},
  {y:2023,t:'capitulo',ti:'El solidarismo contractual y el resguardo del equilibrio en la ejecución y formación de los contratos',m:'Con Sebastián Campos Micin. En La idea de solidaridad en el derecho, Universidad Externado de Colombia.'},
- {y:2023,t:'capitulo',ti:'¿Daño punitivo y producto peligroso? Nuevamente sobre la puesta en riesgos al consumidor',m:'En el libro de actas de las XI Jornadas de Derecho del Consumo (Universidad Alberto Hurtado), Tirant lo Blanch.'},
+ {y:2023,t:'capitulo',ti:'¿Daño punitivo y producto peligroso? Nuevamente sobre la puesta en riesgos al consumidor',m:'En el libro de actas de las XI Jornadas de Derecho del Consumo (Universidad Alberto Hurtado), Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/estudios-de-derecho-del-consumidor-v-xi-jornadas-nacionales-de-derecho-de-consumo-universidad-alberto-hurtado-francisca-maria-barrientos-camus-9788411691703'},
  {y:2023,t:'capitulo',ti:'Nota sobre la relación entre el art. 24 inc. 5.º y el art. 53 C, letra c, de la Ley 19.496; con especial interés en la agravante relativa al riesgo a la seguridad de los consumidores',m:'En el libro de actas de las Jornadas de Derecho del Consumo (Universidad Andrés Bello), Tirant lo Blanch.'},
  {y:2023,t:'columna',ti:'Daño corporal: una categoría justa y necesaria',m:'Con Luis López Fuentes. El Mercurio Legal.'},
  {y:2022,t:'articulo',ti:'El incremento del riesgo como criterio complementario a la creación del riesgo no permitido en el análisis de la causalidad en las omisiones en contextos médico-sanitarios',m:'Revista Chilena de Derecho Privado.',u:'https://doi.org/10.4067/s0718-80722022000100225'},
  {y:2022,t:'articulo',ti:'Fundamentación normativa de los deberes derivados de la buena fe contractual. Entre el individualismo desinteresado y el altruismo moderado',m:'Con Sebastián Campos Micin y Esteban Pereira Fredes. Revista de Derecho Privado, Universidad Externado de Colombia, n.º 43.',u:'https://doi.org/10.18601/01234366.43.08'},
- {y:2022,t:'articulo',ti:'Funciones de la causalidad en la responsabilidad civil. Un esbozo',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo.'},
- {y:2022,t:'capitulo',ti:'Pacto de retroventa',m:'En Carlos Amunátegui Perelló (dir.), Comentario histórico-crítico al Código Civil, Tirant lo Blanch.'},
- {y:2022,t:'capitulo',ti:'Notas sobre los daños punitivos y su tratamiento en la LPC',m:'En Erika Isler y Felipe Fernández (dirs.), Derecho del Consumo – GPS, Tirant lo Blanch.'},
+ {y:2022,t:'articulo',ti:'Funciones de la causalidad en la responsabilidad civil. Un esbozo',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo.',u:'https://derecho.udd.cl/actualidad-juridica/files/2022/09/AJ-46-12-Funciones-de-la-causalidad-en-la-responsabilidad-civil.-Un-esbozo-Cristi%C3%A1n-Aedo-y-Renzo-Munita.pdf'},
+ {y:2022,t:'capitulo',ti:'Pacto de retroventa',m:'En Carlos Amunátegui Perelló (dir.), Comentario histórico-crítico al Código Civil, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/comentario-historico---dogmatico-al-libro-iv-del-codigo-civil-de-chile-2-tomos-carlos-felipe-amunategui-perello-9788411471466'},
+ {y:2022,t:'capitulo',ti:'Notas sobre los daños punitivos y su tratamiento en la LPC',m:'En Erika Isler y Felipe Fernández (dirs.), Derecho del Consumo – GPS, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/gps-consumo-guia-profesional-erika-isler-soto-9788411470445'},
  {y:2022,t:'capitulo',ti:'Bancos, clientes y fraudes vía actos de phishing o de pharming',m:'En Estudios de Derecho del Consumo (actas de las VIII Jornadas Nacionales de Derecho del Consumidor), Tirant lo Blanch.'},
  {y:2022,t:'capitulo',ti:'Personas en el Derecho Civil chileno',m:'En Carlos Pizarro Wilson (dir.), Droit du Chili, Association Henri Capitant, Lextenso.'},
- {y:2021,t:'articulo',ti:'La obligación in solidum en el derecho francés. Su proyectada adopción en el sistema chileno',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 44.'},
+ {y:2021,t:'articulo',ti:'La obligación in solidum en el derecho francés. Su proyectada adopción en el sistema chileno',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 44.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/08/AJ-N-44-julio2021-Aedo-Cristian-y-Munita-Renzo-La-obligaci%C3%B3n-in-solidum.pdf'},
  {y:2021,t:'articulo',ti:'Culpa de la víctima y conciencia de riesgos. Comentario a la sentencia de la Corte Suprema de 27 de agosto de 2019',m:'Revista de Derecho, Universidad Católica de la Santísima Concepción, n.º 39.',u:'https://doi.org/10.21703/issn2735-6337/2021.n39-08'},
- {y:2021,t:'articulo',ti:'Sobre la equidad contractual y la obligatoriedad del vínculo: una mirada a la luz de la protección jurídica del contratante débil',m:'Latin American Legal Studies, Universidad Adolfo Ibáñez.'},
- {y:2021,t:'articulo',ti:'Control de cláusulas abusivas entre empresarios en el derecho francés',m:'Con María Elisa Morales Ortiz. Revista Jurídica Derecho, Universidad Mayor de San Andrés (Bolivia).'},
- {y:2021,t:'capitulo',ti:'El interés como componente de la legitimación activa en la nulidad absoluta',m:'Con Cristián Aedo Barrena. En Valeska Opazo (dir.), Nulidad e ineficacia: estudios públicos y privados, Tirant lo Blanch.'},
+ {y:2021,t:'articulo',ti:'Sobre la equidad contractual y la obligatoriedad del vínculo: una mirada a la luz de la protección jurídica del contratante débil',m:'Latin American Legal Studies, Universidad Adolfo Ibáñez.',u:'https://revistaschilenas.uchile.cl/handle/2250/167204'},
+ {y:2021,t:'articulo',ti:'Control de cláusulas abusivas entre empresarios en el derecho francés',m:'Con María Elisa Morales Ortiz. Revista Jurídica Derecho, Universidad Mayor de San Andrés (Bolivia).',u:'http://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2413-28102021000100006&lng=es&tlng=es'},
+ {y:2021,t:'capitulo',ti:'El interés como componente de la legitimación activa en la nulidad absoluta',m:'Con Cristián Aedo Barrena. En Valeska Opazo (dir.), Nulidad e ineficacia: estudios públicos y privados, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/nulidad-e-ineficacia-estudios-publicos-y-privados-2-edicion-2022-valeska-opazo-de-la-fuente-9788411309233'},
  {y:2021,t:'capitulo',ti:'Pandemia y repercusiones en la responsabilidad civil. Algunas reflexiones, con especial énfasis en la responsabilidad médica',m:'Con Cristián Aedo Barrena. En Erika Isler y María Elisa Morales (dirs.), Retos de Derecho Privado en un contexto de crisis, Tirant lo Blanch.'},
  {y:2021,t:'capitulo',ti:'Sobre la función sancionadora de la responsabilidad civil. El derecho del consumo, un elemento de un fenómeno que se impone',m:'En Estudios de Derecho del Consumo (actas de las VII Jornadas Nacionales de Derecho del Consumidor), Rubicón.'},
- {y:2021,t:'capitulo',ti:'Obligaciones y responsabilidad civil',m:'Con Pamela Mendoza Alonzo. En Esquemas de Derecho Civil de Chile, Tirant lo Blanch.'},
+ {y:2021,t:'capitulo',ti:'Obligaciones y responsabilidad civil',m:'Con Pamela Mendoza Alonzo. En Esquemas de Derecho Civil de Chile, Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/esquemas-de-derecho-civil-de-chile-ii-obligaciones-y-responsabilidad-civil-pamela-andrea-mendoza-alonzo-9788413789552'},
  {y:2021,t:'columna',ti:'Contratos de arrendamiento de locales comerciales en pandemia, posiciones, criterios e imprevisión',m:'Con Isabel Warnier Readi. El Mercurio Legal. Con la misma autora: «Ley del contrato, imprevisión y Covid-19» (2021).'},
  {y:2021,t:'columna',ti:'El proyecto «pro-consumidor» y su nueva causal de abusividad',m:'Con María Elisa Morales. Idealex.press. Con la misma autora: «Ahora sí. El derecho de retracto», Revista LWYR (2021).'},
- {y:2020,t:'libro',ti:'Esquemas de Derecho Civil de Chile. Personas',m:'Con Pamela Mendoza Alonzo. Tirant lo Blanch.'},
+ {y:2020,t:'libro',ti:'Esquemas de Derecho Civil de Chile. Personas',m:'Con Pamela Mendoza Alonzo. Tirant lo Blanch.',u:'https://editorial.tirant.com/cl/libro/esquemas-de-derecho-civil-de-chile-iv-personas-pamela-andrea-mendoza-alonzo-9788413551562'},
  {y:2020,t:'articulo',ti:'Cláusulas abusivas entre empresas. Evolución en los principales sistemas de derecho comparado',m:'Con María Elisa Morales Ortiz y Pamela Mendoza Alonzo. Vniversitas, Pontificia Universidad Javeriana.',u:'https://doi.org/10.11144/javeriana.vj69.caee'},
  {y:2020,t:'articulo',ti:'Sobre la integración positiva del riesgo como fundamento de la responsabilidad civil y algunas de sus consecuencias desde la experiencia jurídica chilena y francesa',m:'Jurídicas, Universidad de Caldas, n.º 17.',u:'https://doi.org/10.17151/jurid.2020.17.1.10'},
- {y:2020,t:'articulo',ti:'Responsabilidad civil de los bancos por fraudes informáticos a la luz de la ley de protección de los consumidores',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 42.'},
+ {y:2020,t:'articulo',ti:'Responsabilidad civil de los bancos por fraudes informáticos a la luz de la ley de protección de los consumidores',m:'Con Cristián Aedo Barrena. Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 42.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ42-P73.pdf'},
  {y:2020,t:'capitulo',ti:'Comentarios al art. 53 C (c) de la Ley n.º 19.496',m:'En La protección de los derechos de los consumidores. Comentarios a la Ley de Protección a los Derechos de los Consumidores, 1.ª ed.'},
  {y:2020,t:'columna',ti:'Columnas en Idealex sobre responsabilidad civil y pandemia',m:'«Pandemia y culpa», «Infecciones intrahospitalarias e indemnización» y «Causalidad y Covid 19», con Cristián Aedo; «Riesgo a la seguridad del consumidor, ¿sin daño?»; «Agravantes, daño punitivo y LDPC»; y «Fin de protección de la norma y delimitación de daños indemnizables», con Lilian San Martín.'},
- {y:2019,t:'articulo',ti:'Del daño moral y su cuestionable tratamiento desde la órbita de una acción colectiva o difusa (comentarios a la Ley n.º 21.081)',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 39.'},
+ {y:2019,t:'articulo',ti:'Del daño moral y su cuestionable tratamiento desde la órbita de una acción colectiva o difusa (comentarios a la Ley n.º 21.081)',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 39.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ39_207.pdf'},
  {y:2019,t:'capitulo',ti:'Daños derivados del bullying: consideraciones sobre la naturaleza de la responsabilidad civil de establecimientos privados de enseñanza y su estándar de diligencia exigible',m:'En Estudios de Derecho Civil (actas de las XVI Jornadas Nacionales de Derecho Civil), Thomson Reuters.'},
  {y:2019,t:'capitulo',ti:'Reflexiones en torno al deber precontractual de informar y su formalismo típico',m:'En Temas actuales de Derecho Patrimonial, Legal Publishing Chile.'},
  {y:2019,t:'capitulo',ti:'Sobre el recurso a máximas generales aplicables a la indemnización por daños derivados de actividades peligrosas o de objetos (peligrosos o no)',m:'En Libro de actas del II Congreso de Derecho Civil, Universidad Católica de la Santísima Concepción, Thomson Reuters.'},
  {y:2019,t:'capitulo',ti:'Universalidad, comunicabilidad de la cuota y acción reivindicatoria, notas a partir de un fallo',m:'En Estudios de Derecho Privado en homenaje al profesor Daniel Peñailillo Arévalo, Thomson Reuters.'},
  {y:2019,t:'columna',ti:'Columnas en El Mercurio Legal',m:'Con Pamela Mendoza Alonzo: «Depósito irregular, fungibilidad y seguridad», «Caso Hagan: pérdida de chance y prudencialidad en la valoración del daño moral», «Sobre la especificación de los deslindes de un inmueble cuya venta es prometida» y «Sobre la mutación de la calidad de verdadero heredero en la de heredero putativo».'},
- {y:2018,t:'articulo',ti:'Reforma al derecho de la responsabilidad civil en Francia. El proyecto definitivo',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 38.'},
+ {y:2018,t:'articulo',ti:'Reforma al derecho de la responsabilidad civil en Francia. El proyecto definitivo',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 38.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ38_223.pdf'},
  {y:2018,t:'capitulo',ti:'La prueba de la causalidad frente a los límites de la ciencia: soluciones jurídicas',m:'En Libro de actas del XV Congreso Panameño de Derecho Procesal, Sigma.'},
  {y:2018,t:'capitulo',ti:'Causalidad incierta, alternativa y flexibilidad probatoria',m:'En Estudios de Derecho Civil (actas de las XV Jornadas de Derecho Civil), Thomson Reuters.'},
  {y:2018,t:'capitulo',ti:'L’incertitude scientifique, causalités alternatives et cumulatives',m:'En Responsabilité civile. Questions actuelles (actas del congreso internacional de juristas franco-latinoamericanos), Éditions Panthéon-Assas.'},
@@ -454,14 +443,14 @@ const PUBS = [
  {y:2018,t:'capitulo',ti:'Por un reconocimiento expreso al deber de motivación de las sentencias judiciales. Un análisis a la luz de la proporcionalidad como una herramienta efectiva en la valoración de la pérdida de una chance',m:'En Propuestas de mejora constitucional, Tirant lo Blanch.'},
  {y:2018,t:'capitulo',ti:'Anotaciones de Derecho chileno',m:'En Eugenio Llamas Pombo, La compraventa, Librotecnia.'},
  {y:2017,t:'libro',top:1,ti:'La responsabilité civile liée aux activités scientifiques et technologiques. Approche de droit comparé',m:'Tesis doctoral, Université Grenoble Alpes.',u:'https://doi.org/10.70675/1860ff0bzae13z49abz8af9zfd7c0c9eea4f'},
- {y:2017,t:'articulo',ti:'Concepción, nacimiento y vida: su cuestionable mérito indemnizatorio',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 36.'},
+ {y:2017,t:'articulo',ti:'Concepción, nacimiento y vida: su cuestionable mérito indemnizatorio',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 36.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ36_97.pdf'},
  {y:2017,t:'columna',ti:'Reforma al derecho de la responsabilidad civil en Francia. El proyecto definitivo (partes I a III)',m:'El Mercurio Legal.'},
- {y:2016,t:'articulo',ti:'Visión general y panorámica de la responsabilidad derivada del hecho de los organismos genéticamente modificados (OGM)',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 33.'},
- {y:2014,t:'articulo',ti:'Recursos comparados relativos a la determinación del vínculo causal. Un análisis centrado en eventos de responsabilidad sanitaria',m:'Revista Chilena de Derecho Privado, n.º 23, pp. 209-259.'},
- {y:2014,t:'articulo',ti:'La fuerza mayor y sus interrogantes conceptuales. Un análisis desde la perspectiva del Derecho francés de la responsabilidad civil',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 30.'},
- {y:2014,t:'articulo',ti:'Consideraciones sobre el efecto social de la innovación científica y algunas de sus consecuencias en la responsabilidad civil',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 29.'},
- {y:2013,t:'articulo',ti:'La pérdida de una chance. Notas desde una perspectiva comparada',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 28.'},
- {y:2013,t:'articulo',ti:'El impacto del riesgo derivado de avances científicos y tecnológicos en el Derecho de la Responsabilidad Civil en Francia. Evolución y algunas ilustraciones',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 27.'}
+ {y:2016,t:'articulo',ti:'Visión general y panorámica de la responsabilidad derivada del hecho de los organismos genéticamente modificados (OGM)',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 33.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ33_197.pdf'},
+ {y:2014,t:'articulo',ti:'Recursos comparados relativos a la determinación del vínculo causal. Un análisis centrado en eventos de responsabilidad sanitaria',m:'Revista Chilena de Derecho Privado, n.º 23, pp. 209-259.',u:'https://www.redalyc.org/articulo.oa?id=370838894005'},
+ {y:2014,t:'articulo',ti:'La fuerza mayor y sus interrogantes conceptuales. Un análisis desde la perspectiva del Derecho francés de la responsabilidad civil',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 30.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ30_393.pdf'},
+ {y:2014,t:'articulo',ti:'Consideraciones sobre el efecto social de la innovación científica y algunas de sus consecuencias en la responsabilidad civil',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 29.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ29_449.pdf'},
+ {y:2013,t:'articulo',ti:'La pérdida de una chance. Notas desde una perspectiva comparada',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 28.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ28_395.pdf'},
+ {y:2013,t:'articulo',ti:'El impacto del riesgo derivado de avances científicos y tecnológicos en el Derecho de la Responsabilidad Civil en Francia. Evolución y algunas ilustraciones',m:'Revista Actualidad Jurídica, Universidad del Desarrollo, n.º 27.',u:'https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ-Num-27-P387.pdf'}
 ];
 
 // Actividades. k: tipo. img: 'img/archivo.webp' cuando tengas la foto.
@@ -501,7 +490,7 @@ const ACTS = [
  {y:2025,d:'Abril de 2025',l:'UAI, UDP, UCSC y UdeC',k:'Seminarios',t:'Encuentro anual del Instituto Chileno de Responsabilidad Civil y otras actividades',x:'Además, seminarios sobre una reforma a la responsabilidad extracontractual (UDP) y sobre el riesgo en la responsabilidad civil (UCSC).'},
  {y:2024,d:'12 y 14 de noviembre de 2024',l:'UDD (Concepción) y Universidad de Chile',k:'Visita académica',t:'Visita del profesor Rémy Cabrillac (Université de Montpellier)',x:'Workshop y seminarios sobre responsabilidad por hecho ajeno, daños indemnizables y daños punitivos.'},
  {y:2024,d:'7 y 8 de noviembre de 2024',l:'Universidad Autónoma de Chile',k:'Ponencia',t:'XIV Jornadas Nacionales de Derecho de Consumo',x:'Con Pablo Cornejo: la cuestionable aplicación de la Ley del Consumidor a los servicios legales.'},
- {y:2024,d:'Octubre de 2024',l:'Universidad de Concepción',k:'Ponencia',t:'XX Jornadas Nacionales de Derecho Civil',x:'«Sobre el otorgamiento de fianzas en contextos de personas relacionadas».'},
+ {y:2024,d:'Octubre de 2024',l:'Universidad de Concepción',k:'Ponencia',t:'XX Jornadas Nacionales de Derecho Civil',x:'«Sobre el otorgamiento de fianzas en contextos de personas relacionadas».',u:'https://editorial.tirant.com/cl/libro/estudios-de-derecho-civil-xviii-xx-jornadas-nacionales-de-derecho-civil-concepcion-2024-manuel-barria-paredes-9791370212803'},
  {y:2024,d:'Septiembre de 2024',l:'Universidad de los Andes',k:'Ponencia',t:'II Jornadas Nacionales de Derecho Inmobiliario',x:'«Prescripción inmobiliaria en un contexto de sociedad conyugal».'},
  {y:2024,d:'21 de agosto de 2024',l:'Universidad del Desarrollo, Concepción',k:'Libro',t:'Presentación del libro «Tópicos relevantes de responsabilidad civil»',x:'Con comentarios de Pablo Cornejo y Bruno Caprile.'},
  {y:2024,d:'Mayo de 2024',l:'Università di Siena, Italia',k:'Estancia',t:'Seminario ítalo-chileno sobre vulnerabilidad en el Derecho Privado',x:'«Autonomia e vulnerabilità nella relazione medico-paziente», durante una estancia de investigación.'},
@@ -528,26 +517,13 @@ const ACTS = [
  {y:2017,d:'Noviembre de 2017',l:'Bogotá, Colombia',k:'Congreso',t:'Congreso internacional de juristas franco-latinoamericanos',x:'«Incerteza científica, causalidades alternativas y acumulativas».'}
 ];
 
-const NEWS = [
- {d:'Diciembre de 2026',s:'Poder Judicial',t:'Corte de Coyhaique albergó encuentro nacional de reflexión sobre responsabilidad civil',u:'https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/151086'},
- {d:'15 de agosto de 2025',s:'Derecho UDD',t:'Profesores Renzo Munita y Luis López participaron en seminarios académicos y recibieron distinción honoraria en Perú',u:'https://derecho.udd.cl/noticias/2025/08/profesor-renzo-munita-participo-en-seminarios-academicos-y-recibio-distincion-honoraria-en-peru/'},
- {d:'15 de julio de 2025',s:'Derecho UDD',t:'Profesores Lilian San Martín y Renzo Munita expusieron en el III Congreso Nacional de Jueces y Juezas Civiles',u:'https://derecho.udd.cl/noticias/2025/07/profesores-lilian-san-martin-y-renzo-munita-expusieron-en-el-iii-congreso-nacional-de-jueces-y-juezas-civiles-de-santiago/'},
- {d:'26 de junio de 2025',s:'Derecho UDD',t:'Seminario sobre fraude bancario y desafíos de una reforma permanente',u:'https://derecho.udd.cl/noticias/2025/06/revive-el-seminario-sobre-fraude-bancario-y-desafios-de-una-reforma-permanente/'},
- {d:'23 de mayo de 2025',s:'Derecho UDD',t:'Seminario «Derecho, cooperación y humanidad» reunió a destacados académicos en la sede Concepción',u:'https://derecho.udd.cl/noticias/2025/05/seminario-derecho-cooperacion-y-humanidad-reunio-a-destacados-academicos-en-la-sede-concepcion-de-la-udd/'},
- {d:'28 de enero de 2025',s:'Derecho UDD',t:'El Dr. Renzo Munita se adjudicó un Proyecto Fondecyt Regular 2025',u:'https://derecho.udd.cl/noticias/2025/01/dr-renzo-munita-se-adjudica-proyecto-fondecyt-regular-2025-titulado/'},
- {d:'9 de enero de 2025',s:'Derecho UDD · Chilevisión',t:'¿Cómo se regulan los cobros de estacionamientos en Chile? El profesor Renzo Munita explica en Chilevisión',u:'https://derecho.udd.cl/noticias/2025/01/como-se-regulan-los-cobros-de-estacionamientos-en-chile-el-profesor-renzo-munita-explica-en-chilevision/'},
- {d:'8 de julio de 2024',s:'Derecho UDD',t:'Profesor Renzo Munita publica nuevo libro sobre responsabilidad civil',u:'https://derecho.udd.cl/noticias/2024/07/profesor-renzo-munita-publica-nuevo-libro-sobre-responsabilidad-civil/'},
- {d:'Mayo de 2024',s:'Derecho UDD',t:'Renzo Munita participa en seminario de la Corte de Copiapó sobre derechos de pacientes vulnerables',u:'https://derecho.udd.cl/noticias/2024/05/renzo-munita-participa-en-seminario-de-la-corte-de-copiapo-sobre-derechos-de-pacientes-vulnerables/'},
- {d:'Noviembre de 2023',s:'Derecho UDD · Diario El Sur',t:'El académico Renzo Munita explica los puntos clave del contrato de arriendo en el diario El Sur de Concepción',u:'https://derecho.udd.cl/noticias/2023/11/el-academico-renzo-munita-explica-los-puntos-claves-del-contrato-de-arriendo-en-el-diario-el-sur-de-concepcion/'},
- {d:'Abril de 2023',s:'Derecho UDD',t:'Renzo Munita dirige obra colectiva sobre Contratos. Parte especial',u:'https://derecho.udd.cl/noticias/2023/04/renzo-munita-marambio-dirige-obra-colectiva-relativa-al-tratamiento-de-contratos-parte-especial/'},
- {d:'Agosto de 2022',s:'Derecho UDD',t:'Renzo Munita y su nueva publicación en la Revista Chilena de Derecho Privado',u:'https://derecho.udd.cl/noticias/2022/08/renzo-munita-y-su-nueva-publicacion-academica-en-la-revista-chilena-de-derecho-privado/'}
-];
 /* ============ FIN DEL CONTENIDO ============ */
 
 (() => {
   if (!PREVIEW) document.body.classList.add('final');
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ulbl = u => /tirant\.com|rubicon|tienda|libreria/i.test(u) ? 'Comprar ↗' : /\/noticias\//.test(u) ? 'Ver ↗' : 'Descargar ↗';
   // Marca [PENDIENTE ...] en amarillo (o lo quita si PREVIEW = false)
   const txt = s => { const e = esc(s); return PREVIEW ? e.replace(/\[PENDIENTE[^\]]*\]/g, m => `<mark class="pend">${m}</mark>`) : e.replace(/\s*\[PENDIENTE[^\]]*\]\s*/g, ' ').trim(); };
   const LBL = {libro:'Libro',articulo:'Artículo',capitulo:'Capítulo',columna:'Columna'};
@@ -568,7 +544,7 @@ const NEWS = [
     list.forEach(p => {
       if (p.y !== yr) { if (yr !== null) html += '</ul>'; yr = p.y; html += `<h3 class="pubyear">${p.y}</h3><ul class="publist">`; }
       html += `<li><span class="tag">${LBL[p.t]}</span><div><div class="pt">${p.u ? `<a href="${safe(p.u)}" target="_blank" rel="noopener">${txt(p.ti)}</a>` : txt(p.ti)}</div>
-        <div class="pm">${txt(p.m)}${p.u ? ` <a href="${safe(p.u)}" target="_blank" rel="noopener">Ver ↗</a>` : ''}</div></div></li>`;
+        <div class="pm">${txt(p.m)}${p.u ? ` <a href="${safe(p.u)}" target="_blank" rel="noopener">${ulbl(p.u)}</a>` : ''}</div></div></li>`;
     });
     $('pubs').innerHTML = html + (yr !== null ? '</ul>' : '');
     $('pubs-more').hidden = showAll || total <= LIMIT;
@@ -593,8 +569,6 @@ const NEWS = [
   $('acts').innerHTML = actHTML(ACTS.filter(a => a.y >= 2025));
   $('acts-old').innerHTML = actHTML(ACTS.filter(a => a.y < 2025));
 
-  // Noticias
-  $('news').innerHTML = NEWS.map(n => `<a class="nw" href="${safe(n.u)}" target="_blank" rel="noopener"><time>${esc(n.d)} · ${esc(n.s)}</time><b>${esc(n.t)}</b><span>Leer la nota ↗</span></a>`).join('');
 
   $('yr').textContent = new Date().getFullYear();
 
